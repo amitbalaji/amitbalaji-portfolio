@@ -6,7 +6,8 @@
     "start": "PATH=\"/usr/local/bin:$PATH\" ng serve",
     "build": "PATH=\"/usr/local/bin:$PATH\" ng build",
     "watch": "PATH=\"/usr/local/bin:$PATH\" ng build --watch --configuration development",
-    "test": "PATH=\"/usr/local/bin:$PATH\" ng test"
+    "test": "PATH=\"/usr/local/bin:$PATH\" ng test",
+    "deploy": "npm run build && PATH=\"/usr/local/bin:$PATH\" npx -y firebase-tools deploy --only hosting"
   },
   "private": true,
   "packageManager": "npm@11.19.0",
