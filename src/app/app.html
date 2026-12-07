@@ -1,0 +1,168 @@
+<app-constellation-bg />
+<app-navbar />
+
+<main id="top" class="container">
+  <app-hero />
+</main>
+
+<!-- Client & Platform Marquee -->
+<div class="marquee-section" aria-label="Enterprise Clients and Platforms">
+  <div class="marquee-track">
+    <div class="marquee-group">
+      @for (client of clients; track client) {
+        <span class="marquee-item"><span class="sep"></span>{{ client }}</span>
+      }
+    </div>
+    <div class="marquee-group" aria-hidden="true">
+      @for (client of clients; track client) {
+        <span class="marquee-item"><span class="sep"></span>{{ client }}</span>
+      }
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <!-- Measurable Impact -->
+  <section id="impact" class="section-block" appReveal>
+    <div class="section-label">Measurable Outcomes</div>
+    <h2 class="section-title">Engineering for speed, scale &amp; reliability</h2>
+    <p class="section-sub">
+      Proven track record of leading cross-functional squads, establishing frontend quality gates, and modernizing
+      mission-critical enterprise platforms.
+    </p>
+
+    <div class="metrics-grid">
+      @for (m of metrics; track m.label) {
+        <div class="metric-card">
+          <div
+            class="metric-val"
+            [attr.data-count]="m.value"
+            [attr.data-decimals]="m.decimals ?? 0"
+            [attr.data-prefix]="m.prefix ?? ''"
+            [attr.data-suffix]="m.suffix ?? ''"
+          >
+            0
+          </div>
+          <div class="metric-label">{{ m.label }}</div>
+          <div class="metric-sub">{{ m.sublabel }}</div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Professional Experience -->
+  <section id="experience" class="section-block" appReveal>
+    <div class="section-label">Career Journey</div>
+    <h2 class="section-title">Professional Experience</h2>
+    <p class="section-sub">
+      From institutional finance migrations to leading AI-enabled frontend architecture for global enterprise brands.
+    </p>
+
+    <div class="timeline" #timelineRef>
+      <div class="timeline-progress" [style.transform]="'scaleY(' + timelineProgress() + ')'"></div>
+
+      @for (exp of experiences; track exp.company + exp.period) {
+        <article class="exp-item" appReveal>
+          <div class="exp-head">
+            <div>
+              <h3 class="exp-role">{{ exp.role }}</h3>
+              <div class="exp-company">{{ exp.company }}</div>
+            </div>
+            <span class="exp-date">{{ exp.period }}</span>
+          </div>
+          <ul class="exp-list">
+            @for (item of exp.highlights; track item.lead) {
+              <li>
+                <strong>{{ item.lead }}</strong> {{ item.detail }}
+              </li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- Key Projects -->
+  <app-projects />
+
+  <!-- Core Technical Skills -->
+  <section id="skills" class="section-block" appReveal>
+    <div class="section-label">Technical Arsenal</div>
+    <h2 class="section-title">Core Technical Skills</h2>
+    <p class="section-sub">
+      Deep specialization in frontend architecture, performance engineering, full-stack APIs, and applied GenAI systems.
+    </p>
+
+    <div class="skills-grid">
+      @for (cat of skillCategories; track cat.title) {
+        <div class="skill-card" [class.wide]="cat.wide">
+          <div class="skill-head">
+            <h3>{{ cat.title }}</h3>
+            <span class="skill-badge">{{ cat.badge }}</span>
+          </div>
+          <div class="skill-tags">
+            @for (skill of cat.items; track skill) {
+              <span class="skill-tag">{{ skill }}</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Education & Certifications -->
+  <section id="education" class="section-block" appReveal>
+    <div class="section-label">Credentials</div>
+    <h2 class="section-title">Education &amp; Certifications</h2>
+
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-meta">2012 – 2016</div>
+        <h3>Bachelor of Technology (B.Tech)</h3>
+        <p class="edu-degree">Computer Science &amp; Engineering</p>
+        <p class="edu-school">Galgotias University</p>
+      </div>
+
+      <div class="edu-card">
+        <div class="edu-meta">Publicis Sapient</div>
+        <h3>Professional Certifications</h3>
+        <ul class="exp-list cert-list">
+          @for (cert of certifications; track cert) {
+            <li>{{ cert }}</li>
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section-block" appReveal>
+    <div class="contact-box">
+      <div class="section-label contact-label">Get In Touch</div>
+      <h2 class="section-title contact-title">Let's build something resilient.</h2>
+      <p class="contact-sub">
+        Open to Lead Frontend Engineer and Frontend Architect roles. Based in {{ profile.location }}.
+      </p>
+
+      <a [href]="'mailto:' + profile.email" class="contact-email">{{ profile.email }}</a>
+
+      <div class="contact-links">
+        <button type="button" class="btn-primary" (click)="copyEmail()">Copy Email</button>
+        <a [href]="'tel:' + profile.phone" class="btn-ghost">{{ profile.phone }}</a>
+        <a [href]="profile.linkedin" target="_blank" rel="noopener" class="btn-ghost">LinkedIn ↗</a>
+        <a [href]="profile.github" target="_blank" rel="noopener" class="btn-ghost">GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="container footer-inner">
+    <span>© 2026 {{ profile.name }} · Lead Frontend Engineer</span>
+    <span>{{ profile.location }}</span>
+  </div>
+</footer>
+
+<div class="toast" [class.show]="toastMessage() !== null" role="status" aria-live="polite">
+  {{ toastMessage() }}
+</div>
