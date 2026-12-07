@@ -1,5 +1,6 @@
-import { Component, ElementRef, OnDestroy, OnInit, ViewChild, signal } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild, inject, signal } from '@angular/core';
 import { ConstellationBgComponent } from './components/constellation-bg/constellation-bg.component';
+import { EditorialThemeComponent } from './components/editorial-theme/editorial-theme.component';
 import { HeroComponent } from './components/hero/hero.component';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { ProjectsComponent } from './components/projects/projects.component';
@@ -12,6 +13,7 @@ import {
   SKILL_CATEGORIES,
 } from './data/portfolio.data';
 import { RevealDirective } from './directives/reveal.directive';
+import { ThemeService } from './services/theme.service';
 
 @Component({
   selector: 'app-root',
@@ -20,6 +22,7 @@ import { RevealDirective } from './directives/reveal.directive';
     NavbarComponent,
     HeroComponent,
     ProjectsComponent,
+    EditorialThemeComponent,
     RevealDirective,
   ],
   templateUrl: './app.html',
@@ -28,6 +31,7 @@ import { RevealDirective } from './directives/reveal.directive';
 export class App implements OnInit, OnDestroy {
   @ViewChild('timelineRef') private timelineRef?: ElementRef<HTMLElement>;
 
+  readonly themeService = inject(ThemeService);
   readonly profile = PROFILE;
   readonly clients = CLIENT_MARQUEE;
   readonly metrics = IMPACT_METRICS;

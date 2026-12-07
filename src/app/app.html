@@ -1,9 +1,12 @@
-<app-constellation-bg />
-<app-navbar />
+@if (themeService.theme() === 'editorial') {
+  <app-editorial-theme />
+} @else {
+  <app-constellation-bg />
+  <app-navbar />
 
-<main id="top" class="container">
-  <app-hero />
-</main>
+  <main id="top" class="container">
+    <app-hero />
+  </main>
 
 <!-- Client & Platform Marquee -->
 <div class="marquee-section" aria-label="Enterprise Clients and Platforms">
@@ -166,3 +169,4 @@
 <div class="toast" [class.show]="toastMessage() !== null" role="status" aria-live="polite">
   {{ toastMessage() }}
 </div>
+}
