@@ -1,3 +1,9 @@
+@use '@fontsource-variable/newsreader' as *;
+@use '@fontsource-variable/inter-tight' as *;
+@use '@fontsource/space-mono/400.css' as *;
+@use '@fontsource/space-mono/700.css' as *;
+@use '@fontsource/mrs-saint-delafield/400.css' as *;
+
 :root {
   color-scheme: dark;
   --bg: #08100e;

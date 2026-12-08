@@ -21,6 +21,14 @@ import { ThemeService } from '../../services/theme.service';
             <button
               type="button"
               class="theme-btn"
+              [class.active]="themeService.theme() === 'cinematic'"
+              (click)="themeService.setTheme('cinematic')"
+            >
+              Cinematic
+            </button>
+            <button
+              type="button"
+              class="theme-btn"
               [class.active]="themeService.theme() === 'midnight'"
               (click)="themeService.setTheme('midnight')"
             >

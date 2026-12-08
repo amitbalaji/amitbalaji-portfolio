@@ -1,6 +1,6 @@
 import { Injectable, effect, signal } from '@angular/core';
 
-export type PortfolioTheme = 'midnight' | 'editorial';
+export type PortfolioTheme = 'cinematic' | 'midnight' | 'editorial';
 
 const STORAGE_KEY = 'ab-portfolio-theme';
 
@@ -26,16 +26,18 @@ export class ThemeService {
   }
 
   toggle(): void {
-    this.setTheme(this.theme() === 'midnight' ? 'editorial' : 'midnight');
+    const order: PortfolioTheme[] = ['cinematic', 'midnight', 'editorial'];
+    const next = order[(order.indexOf(this.theme()) + 1) % order.length];
+    this.setTheme(next);
   }
 
   private loadInitialTheme(): PortfolioTheme {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved === 'editorial' || saved === 'midnight') return saved;
+      if (saved === 'cinematic' || saved === 'editorial' || saved === 'midnight') return saved;
     } catch {
       // Ignore storage errors
     }
-    return 'midnight';
+    return 'cinematic';
   }
 }

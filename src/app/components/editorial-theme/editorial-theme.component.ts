@@ -126,6 +126,14 @@ const TECH_ICONS: SkillSection[] = [
               <button
                 type="button"
                 class="ed-theme-btn"
+                [class.active]="themeService.theme() === 'cinematic'"
+                (click)="themeService.setTheme('cinematic')"
+              >
+                Cinematic
+              </button>
+              <button
+                type="button"
+                class="ed-theme-btn"
                 [class.active]="themeService.theme() === 'midnight'"
                 (click)="themeService.setTheme('midnight')"
               >

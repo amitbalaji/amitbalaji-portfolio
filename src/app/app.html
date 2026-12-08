@@ -1,5 +1,15 @@
-@if (themeService.theme() === 'editorial') {
-  <app-editorial-theme />
+@if (themeService.theme() === 'cinematic') {
+  @defer {
+    <app-cinematic-theme />
+  } @placeholder {
+    <div style="min-height:100vh;background:#07080c"></div>
+  }
+} @else if (themeService.theme() === 'editorial') {
+  @defer {
+    <app-editorial-theme />
+  } @placeholder {
+    <div style="min-height:100vh;background:#fff0dc"></div>
+  }
 } @else {
   <app-constellation-bg />
   <app-navbar />

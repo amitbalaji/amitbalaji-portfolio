@@ -1,4 +1,5 @@
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild, inject, signal } from '@angular/core';
+import { CinematicThemeComponent } from './components/cinematic-theme/cinematic-theme.component';
 import { ConstellationBgComponent } from './components/constellation-bg/constellation-bg.component';
 import { EditorialThemeComponent } from './components/editorial-theme/editorial-theme.component';
 import { HeroComponent } from './components/hero/hero.component';
@@ -18,6 +19,7 @@ import { ThemeService } from './services/theme.service';
 @Component({
   selector: 'app-root',
   imports: [
+    CinematicThemeComponent,
     ConstellationBgComponent,
     NavbarComponent,
     HeroComponent,

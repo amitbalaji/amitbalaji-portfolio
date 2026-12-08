@@ -1,0 +1,479 @@
+<div class="cinematic-root" id="cin-top">
+  <!-- Fixed Top Bar -->
+  <header class="cin-topbar">
+    <a href="#cin-hero" class="cin-wordmark" (click)="scrollTo($event, '#cin-hero')">
+      <span>{{ profile.firstName }}</span><span class="cin-dot"></span>
+    </a>
+
+    <nav class="cin-nav" aria-label="Cinematic navigation">
+      <a href="#cin-door" (click)="scrollTo($event, '#cin-door')">About</a>
+      <a href="#cin-work" (click)="scrollTo($event, '#cin-work')">Work</a>
+      <a href="#cin-projects" (click)="scrollTo($event, '#cin-projects')">Projects</a>
+      <a href="#cin-skills" (click)="scrollTo($event, '#cin-skills')">Skills</a>
+      <a href="#cin-journey" (click)="scrollTo($event, '#cin-journey')">Journey</a>
+      <a href="#cin-contact" (click)="scrollTo($event, '#cin-contact')">Contact</a>
+    </nav>
+
+    <div class="cin-topbar-right">
+      <div class="cin-theme-pill" role="group" aria-label="Theme switcher">
+        <button
+          type="button"
+          class="cin-theme-btn"
+          [class.active]="themeService.theme() === 'cinematic'"
+          (click)="themeService.setTheme('cinematic')"
+        >
+          Cinematic
+        </button>
+        <button
+          type="button"
+          class="cin-theme-btn"
+          [class.active]="themeService.theme() === 'midnight'"
+          (click)="themeService.setTheme('midnight')"
+        >
+          Midnight
+        </button>
+        <button
+          type="button"
+          class="cin-theme-btn"
+          [class.active]="themeService.theme() === 'editorial'"
+          (click)="themeService.setTheme('editorial')"
+        >
+          Editorial
+        </button>
+      </div>
+      <a [href]="profile.resumeUrl" target="_blank" rel="noopener" class="cin-resume-link">Resume ↗</a>
+    </div>
+  </header>
+
+  <!-- 1. HERO (100vh, black #07080c) -->
+  <section id="cin-hero" class="cin-section cin-hero" #heroSection>
+    <div class="cin-hero-ring" #heroRingHost aria-hidden="true"></div>
+    <div class="cin-hero-shade" aria-hidden="true"></div>
+
+    <img
+      src="assets/amit-portrait.jpg"
+      alt="Amit Balaji — Lead Frontend & AI Architect"
+      class="cin-hero-portrait"
+    />
+
+    <div class="cin-hero-left">
+      <p class="cin-mono-hi">Hi, I'm {{ profile.fullName }}</p>
+      <h1 class="cin-hero-title">
+        <span class="cin-mask"><span class="cin-mask-line">{{ profile.roleLine1 }}</span></span>
+        <span class="cin-mask"><span class="cin-mask-line cin-italic-blue">{{ profile.roleLine2 }}</span></span>
+      </h1>
+
+      <a href="#cin-work" class="cin-pill-cta" (click)="scrollTo($event, '#cin-work')">
+        <span class="cin-pill-arrow">↓</span>
+        <span class="cin-pill-text">See my work</span>
+      </a>
+    </div>
+
+    <div class="cin-hero-quote">
+      <p>
+        {{ profile.quoteBefore }}
+        <span>{{ profile.quoteHighlight1 }}</span>
+        {{ profile.quoteMid }}
+        <span>{{ profile.quoteHighlight2 }}</span>
+      </p>
+      <div class="cin-script-sig">{{ profile.fullName }}</div>
+    </div>
+  </section>
+
+  <!-- 2. WHY ME, THE DOOR (pinned, scrubbed) -->
+  <section id="cin-door" class="cin-section cin-door-section" #doorSection>
+    <div class="cin-curve-top" aria-hidden="true">
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+        <path d="M0,160 Q720,0 1440,160 L1440,160 L0,160 Z" fill="#84afe5" />
+      </svg>
+    </div>
+
+    <div class="cin-door-stage">
+      <div class="cin-door-grid" aria-hidden="true"></div>
+      <div class="cin-why-watermark" aria-hidden="true">WHY</div>
+
+      <!-- 4 Counters around the arch -->
+      @for (c of whyCounters; track c.caption) {
+        <div class="cin-why-counter" [class]="'cin-pos-' + c.posClass">
+          <div class="cin-counter-line"></div>
+          <div class="cin-counter-num">{{ c.value }}{{ c.suffix }}</div>
+          <div class="cin-counter-cap">{{ c.caption }}</div>
+        </div>
+      }
+
+      <!-- The Arch & 3D Door Leaves -->
+      <div class="cin-arch-shell" #archShell>
+        <!-- About revealed inside the open doorway -->
+        <div class="cin-about-inside" #aboutInside>
+          <div class="cin-about-arch-frame">
+            <img src="assets/amit-portrait.jpg" alt="Amit Balaji" />
+            <span class="cin-mono-cap">LEAD FRONTEND ARCHITECT</span>
+          </div>
+
+          <div class="cin-about-copy">
+            <div class="cin-sec-label"><span class="cin-label-dot"></span>ABOUT ME<span class="cin-label-line"></span></div>
+            <h2>
+              Building resilient enterprise platforms with <span class="cin-italic-blue">clarity &amp; speed.</span>
+            </h2>
+            <p>
+              9+ years designing, modernizing, and scaling enterprise web applications across Telecom, Banking,
+              Insurance, and Digital platforms for Verizon, Meta, The AA, and Morgan Stanley — pairing Angular &amp;
+              React with RAG, local LLMs via Ollama, and Core Web Vitals engineering.
+            </p>
+            <div class="cin-facts-grid">
+              @for (f of aboutFacts; track f.label) {
+                <div class="cin-fact">
+                  <span class="cin-fact-k">{{ f.label }}</span>
+                  <strong class="cin-fact-v">{{ f.value }}</strong>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Closed Door Overlay + 2 3D Leaves -->
+        <div class="cin-door-leaves" #doorLeaves>
+          <div class="cin-door-leaf cin-leaf-left"></div>
+          <div class="cin-door-leaf cin-leaf-right"></div>
+          <div class="cin-door-front-copy" #doorFrontCopy>
+            <span class="cin-mono-kicker">WHY ME</span>
+            <h2>Code that earns<br /><span class="cin-italic-blue">real results</span></h2>
+            <p>Modular boundaries, measurable Core Web Vitals, and privacy-first GenAI.</p>
+            <span class="cin-script-sig">{{ profile.fullName }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cin-door-hint" #doorHint>SCROLL TO OPEN THE DOOR ↓</div>
+    </div>
+  </section>
+
+  <!-- 3. WORK, THE STUDIO (black, pinned) -->
+  <section id="cin-work" class="cin-section cin-work-section" #workSection>
+    <div class="cin-curve-top" aria-hidden="true">
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+        <path d="M0,160 Q720,0 1440,160 L1440,160 L0,160 Z" fill="#07080c" />
+      </svg>
+    </div>
+
+    <div class="cin-work-studio">
+      <div class="cin-studio-glow" aria-hidden="true"></div>
+
+      <div class="cin-work-header">
+        <div>
+          <div class="cin-sec-label"><span class="cin-label-dot"></span>SELECTED WORK<span class="cin-label-line"></span></div>
+          <span class="cin-mono-sub">NOW SCREENING</span>
+        </div>
+        <div class="cin-work-counter">{{ activeWork().index }} / 08</div>
+      </div>
+
+      <div class="cin-reel-viewport">
+        <div class="cin-reel-track" #reelTrack>
+          @for (screen of workScreens; track screen.index; let i = $index) {
+            <div
+              class="cin-reel-item"
+              [class.is-center]="activeWorkIndex() === i"
+              (click)="openLightbox(screen)"
+            >
+              <canvas class="cin-reel-canvas" width="520" height="310" #reelCanvas></canvas>
+              <div class="cin-reel-reflection"></div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="cin-work-footer">
+        <div>
+          <span class="cin-mono-blue">{{ activeWork().kind }}</span>
+          <h3>{{ activeWork().title }}</h3>
+          <p>{{ activeWork().summary }}</p>
+        </div>
+        <button type="button" class="cin-pill-outline" (click)="openLightbox(activeWork())">
+          Watch full screen ↗
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CORE PROJECTS (black, pinned) -->
+  <section id="cin-projects" class="cin-section cin-projects-section" #projectsSection>
+    <div class="cin-curve-top" aria-hidden="true">
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+        <path d="M0,160 Q720,0 1440,160 L1440,160 L0,160 Z" fill="#07080c" />
+      </svg>
+    </div>
+
+    <div class="cin-projects-stage">
+      <div class="cin-proj-top">
+        <div class="cin-sec-label"><span class="cin-label-dot"></span>CORE PROJECTS<span class="cin-label-line"></span></div>
+        <div class="cin-proj-counter">{{ activeProject().num }}</div>
+      </div>
+
+      <div class="cin-proj-grid">
+        <div class="cin-proj-left">
+          <span class="cin-mono-blue">{{ activeProject().kind }}</span>
+          <h2 class="cin-proj-name">{{ activeProject().name }}</h2>
+          <p class="cin-proj-hook">{{ activeProject().hook }}</p>
+
+          <div class="cin-beat-box">
+            <span class="cin-mono-blue">{{ activeBeat().label }}</span>
+            <p class="cin-beat-text">{{ activeBeat().text }}</p>
+          </div>
+
+          <div class="cin-beat-dots">
+            @for (b of activeProject().beats; track b.label; let bi = $index) {
+              <button
+                type="button"
+                class="cin-beat-dot"
+                [class.active]="activeBeatIndex() === bi"
+                (click)="activeBeatIndex.set(bi)"
+                [attr.aria-label]="b.label"
+              ></button>
+            }
+          </div>
+
+          <div class="cin-proj-stack">{{ activeProject().stack }}</div>
+          <a [href]="activeProject().githubUrl" target="_blank" rel="noopener" class="cin-pill-cta cin-pill-sm">
+            <span class="cin-pill-arrow-blue">↗</span>
+            <span class="cin-pill-text">View on GitHub</span>
+          </a>
+        </div>
+
+        <!-- Right: White Browser Window Mock -->
+        <div class="cin-browser-wrap">
+          <div class="cin-browser-glow" aria-hidden="true"></div>
+          <div class="cin-browser">
+            <div class="cin-browser-bar">
+              <div class="cin-traffic">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="cin-url-pill">{{ activeBeat().mockTitle }}</div>
+              <span class="cin-mock-badge">{{ activeBeat().mockBadge }}</span>
+            </div>
+            <div class="cin-browser-body">
+              <div class="cin-mock-progress-track">
+                <div class="cin-mock-progress-fill" [style.width.%]="activeBeat().mockProgress"></div>
+              </div>
+              <div class="cin-mock-rows">
+                @for (row of activeBeat().mockRows; track row.k) {
+                  <div class="cin-mock-row">
+                    <span>{{ row.k }}</span>
+                    <strong>{{ row.v }}</strong>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Clickable Project Tabs -->
+      <div class="cin-proj-tabs">
+        @for (p of coreProjects; track p.id; let pi = $index) {
+          <button
+            type="button"
+            class="cin-proj-tab"
+            [class.active]="activeProjectIndex() === pi"
+            (click)="selectProject(pi)"
+          >
+            <span class="cin-tab-num">0{{ pi + 1 }}</span>
+            <span>{{ p.name }}</span>
+          </button>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SKILLS (white, pinned, 60 Hz 2D physics) -->
+  <section id="cin-skills" class="cin-section cin-skills-section" #skillsSection>
+    <div class="cin-curve-top" aria-hidden="true">
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+        <path d="M0,160 Q720,0 1440,160 L1440,160 L0,160 Z" fill="#f4f4f2" />
+      </svg>
+    </div>
+
+    <div class="cin-skills-stage">
+      <div class="cin-skills-head">
+        <div>
+          <div class="cin-sec-label cin-label-dark"><span class="cin-label-dot"></span>SKILLS<span class="cin-label-line"></span></div>
+          <h2 class="cin-skills-title">The stack, <span class="cin-italic-deep">in your hands</span></h2>
+        </div>
+        <div class="cin-skills-meta">
+          <div class="cin-legend">
+            <span><i class="dot-k"></i>Frontend</span>
+            <span><i class="dot-b"></i>AI &amp; Cloud</span>
+            <span><i class="dot-w"></i>Quality &amp; Ops</span>
+          </div>
+          <span class="cin-hint">Push them around, or pick one up</span>
+        </div>
+      </div>
+
+      <div class="cin-physics-arena" #physicsArena>
+        <canvas #physicsCanvas class="cin-physics-canvas"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. JOURNEY (blazer blue, pinned) -->
+  <section id="cin-journey" class="cin-section cin-journey-section" #journeySection>
+    <div class="cin-curve-top" aria-hidden="true">
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+        <path d="M0,160 Q720,0 1440,160 L1440,160 L0,160 Z" fill="#84afe5" />
+      </svg>
+    </div>
+
+    <div class="cin-journey-stage">
+      <div class="cin-journey-head">
+        <div class="cin-sec-label cin-label-dark"><span class="cin-label-dot cin-dot-dark"></span>JOURNEY<span class="cin-label-line cin-line-dark"></span></div>
+        <h2>Education and <span class="cin-italic-white">experience</span></h2>
+      </div>
+
+      <div class="cin-journey-grid">
+        <div class="cin-dial-wrap">
+          <svg viewBox="0 0 320 320" class="cin-dial-svg">
+            <circle cx="160" cy="160" r="134" fill="none" stroke="rgba(10,11,15,0.2)" stroke-width="2" />
+            <circle
+              cx="160"
+              cy="160"
+              r="134"
+              fill="none"
+              stroke="#ffffff"
+              stroke-width="4"
+              stroke-dasharray="842"
+              [attr.stroke-dashoffset]="842 - (842 * journeyProgress())"
+              transform="rotate(-90 160 160)"
+            />
+            <g [attr.transform]="'rotate(' + activeMilestone().angle + ' 160 160)'">
+              <line x1="160" y1="160" x2="160" y2="34" stroke="#0a0b0f" stroke-width="3" stroke-linecap="round" />
+              <circle cx="160" cy="160" r="7" fill="#0a0b0f" />
+            </g>
+          </svg>
+          <div class="cin-dial-year">{{ activeMilestone().year }}</div>
+        </div>
+
+        <div class="cin-milestone-info">
+          <span class="cin-mono-dark">{{ activeMilestone().period }}</span>
+          <h3>{{ activeMilestone().title }}</h3>
+          <p class="cin-milestone-place">{{ activeMilestone().place }}</p>
+          <p class="cin-milestone-desc">{{ activeMilestone().summary }}</p>
+
+          <div class="cin-milestone-pills">
+            @for (m of journeyMilestones; track m.year; let mi = $index) {
+              <button
+                type="button"
+                class="cin-ms-btn"
+                [class.active]="activeMilestoneIndex() === mi"
+                (click)="activeMilestoneIndex.set(mi)"
+              >
+                {{ m.year }}
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. RECOGNITION (black, pinned) -->
+  <section id="cin-recognition" class="cin-section cin-rec-section" #recSection>
+    <div class="cin-curve-top" aria-hidden="true">
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+        <path d="M0,160 Q720,0 1440,160 L1440,160 L0,160 Z" fill="#07080c" />
+      </svg>
+    </div>
+
+    <div class="cin-rec-stage">
+      <div class="cin-rec-head">
+        <div class="cin-sec-label"><span class="cin-label-dot"></span>RECOGNITION<span class="cin-label-line"></span></div>
+        <h2>The numbers, <span class="cin-italic-blue">and the paper</span></h2>
+      </div>
+
+      <div class="cin-rec-grid">
+        <div class="cin-rec-left">
+          <span class="cin-mono-blue">{{ activeAchievement().num }}</span>
+          <div class="cin-huge-num">{{ activeAchievement().target }}{{ activeAchievement().suffix }}</div>
+          <p class="cin-rec-cap">{{ activeAchievement().caption }}</p>
+          <span class="cin-mono-sub">{{ activeAchievement().sub }}</span>
+          <div class="cin-rec-bar-bg">
+            <div class="cin-rec-bar-fill" [style.width.%]="((activeAchievementIndex() + 1) / achievements.length) * 100"></div>
+          </div>
+        </div>
+
+        <div class="cin-rec-right">
+          <div class="cin-reg-head">
+            <span>CERTIFICATIONS &amp; MILESTONES</span>
+            <span>{{ activeRegisterCount() }} / {{ certRegister.length }}</span>
+          </div>
+          <div class="cin-reg-list">
+            @for (row of certRegister; track row.num; let ri = $index) {
+              <div
+                class="cin-reg-row"
+                [class.visible]="ri < activeRegisterCount()"
+                [class.newest]="ri === activeRegisterCount() - 1"
+              >
+                <span class="cin-reg-num">{{ row.num }}</span>
+                <span class="cin-reg-name">{{ row.name }}</span>
+                <span class="cin-reg-issuer">{{ row.issuer }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CONTACT (black) -->
+  <section id="cin-contact" class="cin-section cin-contact-section">
+    <div class="cin-curve-top" aria-hidden="true">
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+        <path d="M0,160 Q720,0 1440,160 L1440,160 L0,160 Z" fill="#07080c" />
+      </svg>
+    </div>
+
+    <div class="cin-contact-inner">
+      <div class="cin-sec-label cin-label-center"><span class="cin-label-dot"></span>CONTACT<span class="cin-label-line"></span></div>
+      <h2 class="cin-contact-title">
+        Have an idea? <span class="cin-italic-blue">Let's build it calmly.</span>
+      </h2>
+
+      <button type="button" class="cin-email-pill" (click)="copyEmail()">
+        {{ profile.email }}
+      </button>
+
+      <div class="cin-contact-links">
+        <a [href]="profile.github" target="_blank" rel="noopener">GitHub ↗</a>
+        <a [href]="profile.linkedin" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a [href]="profile.resumeUrl" target="_blank" rel="noopener">Resume ↗</a>
+      </div>
+
+      <div class="cin-script-sig cin-sig-center">{{ profile.fullName }}</div>
+    </div>
+
+    <footer class="cin-footer">
+      <span>© 2026 {{ profile.fullName }}</span>
+      <span class="cin-mono-time">{{ localTime() }} IST</span>
+      <a href="#cin-hero" (click)="scrollTo($event, '#cin-hero')">Back to top ↑</a>
+    </footer>
+  </section>
+
+  <!-- Lightbox Modal for Work Studio -->
+  @if (lightboxScreen(); as lb) {
+    <div class="cin-lightbox" (click)="lightboxScreen.set(null)">
+      <div class="cin-lightbox-card" (click)="$event.stopPropagation()">
+        <div class="cin-lb-head">
+          <span class="cin-mono-blue">{{ lb.index }} · {{ lb.kind }}</span>
+          <button type="button" (click)="lightboxScreen.set(null)" aria-label="Close modal">✕</button>
+        </div>
+        <h3>{{ lb.title }}</h3>
+        <p>{{ lb.summary }}</p>
+        <div class="cin-lb-lines">
+          @for (line of lb.lines; track line) {
+            <div>&gt; {{ line }}</div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  <div class="cin-toast" [class.show]="toastMsg() !== null" role="status">{{ toastMsg() }}</div>
+</div>
