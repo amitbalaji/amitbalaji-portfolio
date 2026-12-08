@@ -1,4 +1,5 @@
-import { Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
+import { ThemeService } from '../../services/theme.service';
 
 @Component({
   selector: 'app-navbar',
@@ -15,7 +16,27 @@ import { Component, OnDestroy, OnInit, signal } from '@angular/core';
             <a [href]="'#' + item.id" [class.active]="activeSection() === item.id">{{ item.label }}</a>
           }
         </div>
-        <a href="#contact" class="nav-cta">Let's Talk ↗</a>
+        <div class="nav-actions">
+          <div class="theme-switch" role="group" aria-label="Theme switcher">
+            <button
+              type="button"
+              class="theme-btn"
+              [class.active]="themeService.theme() === 'midnight'"
+              (click)="themeService.setTheme('midnight')"
+            >
+              Midnight
+            </button>
+            <button
+              type="button"
+              class="theme-btn"
+              [class.active]="themeService.theme() === 'editorial'"
+              (click)="themeService.setTheme('editorial')"
+            >
+              Editorial
+            </button>
+          </div>
+          <a href="#contact" class="nav-cta">Let's Talk ↗</a>
+        </div>
       </nav>
     </header>
   `,
@@ -99,6 +120,34 @@ import { Component, OnDestroy, OnInit, signal } from '@angular/core';
       }
     }
 
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+    }
+
+    .theme-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: background 0.2s, color 0.2s;
+
+      &.active {
+        background: var(--beacon);
+        color: #08100e;
+      }
+    }
+
     .nav-cta {
       display: inline-flex;
       align-items: center;
@@ -125,6 +174,7 @@ import { Component, OnDestroy, OnInit, signal } from '@angular/core';
   `,
 })
 export class NavbarComponent implements OnInit, OnDestroy {
+  readonly themeService = inject(ThemeService);
   readonly scrollProgress = signal(0);
   readonly activeSection = signal('');
 
